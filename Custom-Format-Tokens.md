@@ -1,0 +1,32 @@
+Tokens can be inserted into a format field in the options page as `$TokenName$`.
+
+# Main template
+Tokens valid in the main template:
+
+| Token | Description | Example |
+| --- | --- | --- |
+| UsingStatements | All the using statements required for the file. Will include the test framework, mock framework and all referenced types from the tested class dependencies and the tested class itself. | using Microsoft.VisualStudio.TestTools.UnitTesting;<br/>using MyProject.Services;<br/>using NSubstitute;<br/>using System.Collections.Generic;<br/>using MyLibrary.Services; |
+| Namespace | The namespace for the test class. Generated automatically from the default namespace for the test project, plus the subdirectory the test is generated under. | MyTests.Services |
+| MockFieldDeclarations | Declarations for the mock object fields. | private IGenericInterface<List<string>> subGenericInterfaceListString;<br/>private ISomeInterface subSomeInterface; |
+| MockFieldInitializations | Initializations for the mock object fields. | this.subGenericInterfaceListString = Substitute.For<IGenericInterface<List<string>>>();<br/>this.subSomeInterface = Substitute.For<ISomeInterface>(); |
+| ExplicitConstructor | The constructor for the tested class, with all dependencies from mock fields passed in. | return new LoggerService(<br/>&nbsp;&nbsp;&nbsp;&nbsp;this.subSomeInterface,<br/>&nbsp;&nbsp;&nbsp;&nbsp;this.subSomeOtherInterface); |
+| ClassName | The name of the class being tested. | LoggerService |
+| ClassNameShort | An abbreviated version of the class name, used as a shorthand reference to the class. This is in PascalCase. | _For a tested class LoggerService ->_<br/>Service |
+
+# Interface templates
+
+Interface tokens are valid for the mock field declaration format, mock field initialization format and mock object reference format. They refer to a mocked dependency that's being passed in to the tested class. For each example in the following table, assume the type is `IStorage<string>`.
+
+| Token | Description | Example |
+| --- | --- | --- |
+| InterfaceName | The root interface name, minus generics | IStorage |
+| InterfaceNameBase | The root interface name, minus generics, with the initial "I" removed | Storage |
+| InterfaceType | The type of the interface, including generics. Is not fully qualified as the appropriate using statements should be added automatically. | IStorage<string> |
+| InterfaceMockName | A unique name for the mock object (Pascal case) | StorageString |
+
+# Token modifiers
+To use a token modifier, add a period '.' and the token modifier at the end of a token name. For instance `$ClassName.CamelCase$`
+
+| Name | Description | Example |
+| --- | --- | --- |
+| CamelCase | Gives a camelCased version of the value. | _LoggerService_ -><br/>loggerService |
