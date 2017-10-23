@@ -1,1 +1,1 @@
-Welcome to the UnitTestBoilerplateGenerator wiki!
+* [Custom Format Tokens](https://github.com/Microsoft/UnitTestBoilerplateGenerator/wiki/Custom-Format-Tokens)
