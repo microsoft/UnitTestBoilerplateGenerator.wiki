@@ -1,19 +1,25 @@
 Tokens can be inserted into a format field in the options page as `$TokenName$`.
 
 # Global tokens
-Global tokens are valid in all templates:
+Global tokens are valid in all templates, including test file name and all content templates.
+
+| Token | Description | Example |
+| --- | --- | --- |
+| Namespace | The namespace for the test class. Generated automatically from the default namespace for the test project, plus the subdirectory the test is generated under. | MyTests.Services |
+| ClassName | The name of the class being tested. | LoggerService |
+| ClassNameShort | An abbreviated version of the class name, used as a shorthand reference to the class. This is in PascalCase. | _For a tested class LoggerService ->_<br/>Service |
+
+# Main content tokens
+Main content tokens are valid for the main template in the "Test File Contents" section.
 
 | Token | Description | Example |
 | --- | --- | --- |
 | UsingStatements | All the using statements required for the file. Will include the test framework, mock framework and all referenced types from the tested class dependencies and the tested class itself. | using NSubstitute;<br/>using MyLibrary.Services;<br/>using System.Collections.Generic;<br/>using Xunit; |
-| Namespace | The namespace for the test class. Generated automatically from the default namespace for the test project, plus the subdirectory the test is generated under. | MyTests.Services |
 | MockFieldDeclarations | Declarations for the mock object fields. | private IStorage&lt;string&gt; subStorageString;<br/>private ISomeInterface subSomeInterface; |
 | MockFieldInitializations | Initializations for the mock object fields. | this.subStorageString = Substitute.For&lt;IStorage&lt;string&gt;&gt;();<br/>this.subSomeInterface = Substitute.For&lt;ISomeInterface&gt;(); |
 | ExplicitConstructor | The constructor for the tested class, with all dependencies from mock fields passed in. | return new LoggerService(<br/>&nbsp;&nbsp;&nbsp;&nbsp;this.subSomeInterface,<br/>&nbsp;&nbsp;&nbsp;&nbsp;this.subSomeOtherInterface); |
-| ClassName | The name of the class being tested. | LoggerService |
-| ClassNameShort | An abbreviated version of the class name, used as a shorthand reference to the class. This is in PascalCase. | _For a tested class LoggerService ->_<br/>Service |
 
-# Interface tokens
+# Interface content tokens
 
 Interface tokens are valid for the mock field declaration format, mock field initialization format and mock object reference format. They refer to a mocked dependency that's being passed in to the tested class. For each example in the following table, assume the type is `IStorage<string>`.
 
