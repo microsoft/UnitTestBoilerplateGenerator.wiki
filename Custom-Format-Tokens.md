@@ -1,7 +1,7 @@
 Tokens can be inserted into a format field in the options page as `$TokenName$`.
 
-# Main template
-Tokens valid in the main template:
+# Global tokens
+Global tokens are valid in all templates:
 
 | Token | Description | Example |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Tokens valid in the main template:
 | ClassName | The name of the class being tested. | LoggerService |
 | ClassNameShort | An abbreviated version of the class name, used as a shorthand reference to the class. This is in PascalCase. | _For a tested class LoggerService ->_<br/>Service |
 
-# Interface templates
+# Interface tokens
 
 Interface tokens are valid for the mock field declaration format, mock field initialization format and mock object reference format. They refer to a mocked dependency that's being passed in to the tested class. For each example in the following table, assume the type is `IStorage<string>`.
 
