@@ -18,6 +18,7 @@ Main content tokens are valid for the main template in the "Test File Contents" 
 | MockFieldDeclarations | Declarations for the mock object fields. | private IStorage&lt;string&gt; subStorageString;<br/>private ISomeInterface subSomeInterface; |
 | MockFieldInitializations | Initializations for the mock object fields. | this.subStorageString = Substitute.For&lt;IStorage&lt;string&gt;&gt;();<br/>this.subSomeInterface = Substitute.For&lt;ISomeInterface&gt;(); |
 | ExplicitConstructor | The constructor for the tested class, with all dependencies from mock fields passed in. | return new LoggerService(<br/>&nbsp;&nbsp;&nbsp;&nbsp;this.subSomeInterface,<br/>&nbsp;&nbsp;&nbsp;&nbsp;this.subSomeOtherInterface); |
+| TestMethods| The test methods generated for each public method of the tested class | [TestMethod]<br/>public void AddNumbers_StateUnderTest_ExpectedBehavior()<br/>{<br/>&nbsp;&nbsp;&nbsp;&nbsp;// Arrange<br/>&nbsp;&nbsp;&nbsp;&nbsp;var unitUnderTest = CreateService();<br/>&nbsp;&nbsp;&nbsp;&nbsp;int a = TODO;<br/>&nbsp;&nbsp;&nbsp;&nbsp;int b = TODO;<br/><br/>&nbsp;&nbsp;&nbsp;&nbsp;// Act<br/>&nbsp;&nbsp;&nbsp;&nbsp;var result = unitUnderTest.AddNumbers(<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;a,<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;b);<br/><br/>&nbsp;&nbsp;&nbsp;&nbsp;// Assert<br/>&nbsp;&nbsp;&nbsp;&nbsp;Assert.Fail();<br/>}|
 
 # Interface content tokens
 
@@ -29,6 +30,13 @@ Interface tokens are valid for the mock field declaration format, mock field ini
 | InterfaceNameBase | The root interface name, minus generics, with the initial "I" removed | Storage |
 | InterfaceType | The type of the interface, including generics. Is not fully qualified as the appropriate using statements should be added automatically. | IStorage&lt;string&gt; |
 | InterfaceMockName | A unique name for the mock object (Pascal case) | StorageString |
+
+# Test method tokens
+Test method tokens are valid within the scope of a test method. They refer to the public method being tested (for example declared as "public int AddNumbers(int a, int b)").
+
+| Token | Description | Example |
+| --- | --- | --- |
+| TestedMethodName| The name of the tested method. Only valid within the "Test method name format" section | AddNumbers |
 
 # Token modifiers
 To use a token modifier, add a period '.' and the token modifier at the end of a token name. For instance `$ClassName.CamelCase$`
