@@ -38,7 +38,7 @@ Test method tokens are valid for the test method invoke format. These refer to a
 | Token | Description | Example |
 | --- | --- | --- |
 | TestedMethodName | The name of the tested method. _This is also the only token valid within the "Test method name format" section_ | AddNumbers |
-| TestMethodName | The generated name for the test method. | AddNumbers_StateUnderTest_ExpectedBehavior |
+| TestMethodName | The generated name for the test method. | AddNumbers_Test |
 | AsyncModifier | The "async" keyword for the test method, if needed. | _If the tested method is async_ -> async<br/>_If it is not_ -> "" |
 | AsyncReturnType | The return type for the test method. | _If the tested method is async_ -> Task<br/>_If it is not_ -> void |
 | ParameterSetupTodo | Sets up variables to hold parameter values. Uses "TODO" for the value, to force you to populate them before running the test. | int firstNumber = TODO;<br/>int secondNumber = TODO; |
