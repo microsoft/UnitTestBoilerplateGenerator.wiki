@@ -17,7 +17,7 @@ Main content tokens are valid for the main template in the "Test File Contents" 
 | UsingStatements | All the using statements required for the file. Will include the test framework, mock framework and all referenced types from the tested class dependencies and the tested class itself. | using NSubstitute;<br/>using MyLibrary.Services;<br/>using System.Collections.Generic;<br/>using Xunit; |
 | MockFieldDeclarations | Declarations for the mock object fields. | private IStorage&lt;string&gt; subStorageString;<br/>private ISomeInterface subSomeInterface; |
 | MockFieldInitializations | Initializations for the mock object fields. | this.subStorageString = Substitute.For&lt;IStorage&lt;string&gt;&gt;();<br/>this.subSomeInterface = Substitute.For&lt;ISomeInterface&gt;(); |
-| TestMethods | The test methods generated for each public method of the tested class | [TestMethod]<br/>public void AddNumbers_StateUnderTest_ExpectedBehavior()<br/>{<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...<br/>} |
+| TestMethods | The test methods generated for each public method of the tested class | [TestMethod]<br/>public void AddNumbers_Test()<br/>{<br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...<br/>} |
 | ExplicitConstructor | The constructor for the tested class, with all dependencies from mock fields passed in. _Also usable in the Test Method Invoke/Empty templates._ | new LoggerService(<br/>&nbsp;&nbsp;&nbsp;&nbsp;this.subSomeInterface,<br/>&nbsp;&nbsp;&nbsp;&nbsp;this.subSomeOtherInterface) |
 | TodoConstructor | The constructor for the tested class, with "TODO" for all the arguments. This is used when there is no mock framework present. _Also usable in the Test Method Invoke/Empty templates._ | new LoggerService(TODO, TODO) |
 
